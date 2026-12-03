@@ -3,6 +3,7 @@
 // Installed by symlinking this file to ~/.local/bin/trn. Requires `bun` on PATH.
 
 import { completionCandidates, printCompletionsScript } from "./completions.ts";
+import { loadEnvFiles } from "./env.ts";
 import { executeTask, splitArguments } from "./execute.ts";
 import { buildHelp, printTwoColumnTable } from "./help.ts";
 import { loadTasks } from "./load.ts";
@@ -15,6 +16,7 @@ async function main(): Promise<void> {
     return;
   }
 
+  loadEnvFiles();
   const tasks = await loadTasks();
   if (argv.length === 0) {
     const helpLines: [string, string][] = [];

@@ -28,6 +28,8 @@ During development, `./trn <task>` and `bun src/main.ts <task>` are the same pro
 
 The `trn` tool looks for a `tasks.ts` (fallback: `tasks.js`) file in the current working directory.
 
+Before importing that file, it loads every existing `.env` from the current directory up through `/` with `process.loadEnvFile`. Missing files are skipped. Already-set variables are not overridden, so the shell wins, then the nearest file.
+
 **List Tasks:** Running `trn` without arguments will list all available tasks defined in `tasks.ts`.
 
 ```bash
@@ -63,13 +65,13 @@ The `tasks.ts` file must `export default` an object. Keys are task names, and va
 1. **String:** Executes as a shell command (via `Bun.$`; a non-zero exit code exits `trn` with that code).
 
    ```ts
-   list: 'ls -la'
+   list: "ls -la";
    ```
 
 2. **Function:** Executes as TypeScript code. May be async (it is awaited). Receives the program args (after `--`) spread positionally: `(...progArgs: string[]) => unknown`.
 
    ```ts
-   greet: () => console.log('Hello World')
+   greet: () => console.log("Hello World");
    ```
 
 3. **Object (Namespace or Detailed Task):**
